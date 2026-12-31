@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.fairanvil/b2a-compilers",
   "title": "FairAnvil B2A Deterministic Compilers",
-  "description": "82 deterministic ZATCA, Japan, KSeF, bond, ISDA, Basel III, GST, EUDR, ACH, FHIR & CBOR compilers.",
-  "version": "2.10.1",
+  "description": "89 deterministic e-invoicing, payroll, trade, banking, ISDA, Basel III, FHIR & CBOR compilers.",
+  "version": "2.12.0",
   "websiteUrl": "https://fairanvil.com/developers.html",
   "repository": {
     "url": "https://github.com/XingchenTL/fairanvil-mcp",
@@ -13,12 +13,16 @@
     {
       "src": "https://fairanvil.com/assets/icon-48.png",
       "mimeType": "image/png",
-      "sizes": ["48x48"]
+      "sizes": [
+        "48x48"
+      ]
     },
     {
       "src": "https://fairanvil.com/assets/icon-128.png",
       "mimeType": "image/png",
-      "sizes": ["128x128"]
+      "sizes": [
+        "128x128"
+      ]
     }
   ],
   "remotes": [
