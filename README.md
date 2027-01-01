@@ -11,13 +11,14 @@
 [![mcptry](https://mcptry.com/badge/com.fairanvil/healthcare-edi-mcp)](https://mcptry.com/servers/com.fairanvil/healthcare-edi-mcp)
 [![mcptry](https://mcptry.com/badge/com.fairanvil/secops-iot-mcp)](https://mcptry.com/servers/com.fairanvil/secops-iot-mcp)
 
-Official public documentation, MCP client configurations, and quickstart examples for **FairAnvil's 99 pre-compiled deterministic B2A compilers** (`v2.14.0`), served over remote **MCP Streamable HTTP** (`2024-11-05` / `2025-03-26` / `2025-06-18`) and **OpenAPI 3.1 REST**.
+Official public documentation, MCP client configurations, and quickstart examples for **FairAnvil's 99 pre-compiled deterministic B2A compilers** (`v2.17.1`), served over remote **MCP Streamable HTTP** (`2024-11-05` / `2025-03-26` / `2025-06-18`) and **OpenAPI 3.1 REST** — alongside **76 free zero-login browser calculators** under `https://fairanvil.com/tools/`.
 
 > **Note:** This repository hosts public documentation, client schemas, and integration examples only. All deterministic compiler execution runs remotely on Cloudflare edge servers (`https://fairanvil.com`). Zero API key is required to start (**5 free keyless trial calls**).
 
 ## Quick Links
 
 - **Developer & Agent Portal:** https://fairanvil.com/developers.html
+- **76 Free Browser Calculators:** https://fairanvil.com/tools/
 - **Drop-In Agent `SKILL.md`:** https://fairanvil.com/skill.md
 - **OpenAPI 3.1 Spec:** https://fairanvil.com/openapi.json
 - **Official MCP Registry Manifest:** https://fairanvil.com/server.json
@@ -29,7 +30,7 @@ Official public documentation, MCP client configurations, and quickstart example
 
 | Endpoint | Registry Name | Tools | Best For |
 |---|---|---:|---|
-| **`https://fairanvil.com/api/mcp/router`** | `com.fairanvil/b2a-router-mcp` | **3** (2,681 B) | **Recommended.** Ultra-light meta-router with `intent` routing, compact `signature` search, auto-summary (`>12 KB`), chunked replay, staging & pipelines. |
+| **`https://fairanvil.com/api/mcp/router`** | `com.fairanvil/b2a-router-mcp` | **3** (2,725 B) | **Recommended.** Ultra-light meta-router with `intent` routing, compact `signature` search, auto-summary (`>12 KB`), chunked replay, staging & pipelines. |
 | `https://fairanvil.com/api/mcp/banking-payments` | `com.fairanvil/banking-payments-mcp` | 18 | NACHA ACH, SEPA `pain.001`/`008`, SWIFT `MT103`/`pacs.008`/`pacs.004`/`camt.056`, `camt.053`/`054`, FIX 4.4, ISO 8583, FpML/ISDA, Basel III, Bonds |
 | `https://fairanvil.com/api/mcp/accounting-tax` | `com.fairanvil/accounting-tax-mcp` | 18 | Amazon SP-API V2 settlements, QuickBooks/Xero/1099-K, MACRS/§179, ASC 606/718/842, FIFO/LIFO/WAC, 3-way AP match, CECL/IFRS 9, UK MTD VAT, US Sales Tax Nexus |
 | `https://fairanvil.com/api/mcp/global-einvoicing` | `com.fairanvil/global-einvoicing-mcp` | 17 | Peppol UBL, Factur-X, FatturaPA, CFDI 4.0, ZATCA Phase 2, Japan T-Number, Poland KSeF, Romania e-Factura, India GST IRN, Spain Veri*Factu, Brazil NF-e & NT 2025.002 (`IBS`/`CBS`/`IS`), Hungary NAV 3.0 (SHA3-512), Greece myDATA, EU OSS/IOSS VAT, France PPF/CDAR/Flux 10, Malaysia LHDN MyInvois, Turkey GİB UBL-TR/Tevkifat |
@@ -77,7 +78,7 @@ url = "https://fairanvil.com/api/mcp/router"
 ## Quickstart Examples
 
 ```bash
-# 1. List tools on FairAnvil's 3-tool Meta-Router (2,681 bytes)
+# 1. List tools on FairAnvil's 3-tool Meta-Router (2,725 bytes)
 curl -sS -X POST https://fairanvil.com/api/mcp/router \
   -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
@@ -99,13 +100,17 @@ curl -sS -X POST https://fairanvil.com/api/mcp/router \
 - **Free Email Bonus:** +20 additional free credits unlocked in-chat via `manage_b2a_agent_credits` (`action: "unlock_20_free_with_email"`).
 - **Free Unlimited Tools:** 15 utility compilers cost **0 credits** (including WCO HS/HTS/TARIC/NCM auditor, XBRL/iXBRL ESEF auditor, OpenAPI diff, CVSS, X.509/JWT, RFC 8949 CBOR/WebAuthn).
 - **Paid Tools:** **1 credit / call** (**0 credits charged** on `HTTP 422` validation errors).
-- **Prepaid Credit Packs:** `$10` for 500 calls (`$0.020`/call) or `$49` for 3,500 calls (`$0.014`/call).
+- **B2A Micro-Starter Pack (NEW):** **`$1.99` USD** for **100 calls** (`$0.0199`/call, never expires) — one-click dynamic checkout via `POST /api/v1/credits/checkout-session` (`pack: "100"`) or the [developer portal](https://fairanvil.com/developers.html#topup).
+- **Prepaid Credit Packs:** **`$10` USD** for 500 calls (`$0.020`/call) or **`$49` USD** for 3,500 calls (`$0.014`/call).
+- **Human Ledger Companion:** 7-day quick pass (`$2.99`), monthly (`$9`), 2027 tax pass (`$19`), and annual (`$69`) plans at https://fairanvil.com/ledger.html.
 
-## v2.13 – v2.14 Highlights
+## v2.15 – v2.17.1 Highlights
 
-- **Wave 2 (`v2.14.0`, 99 Tools / 8 Vertical Packs):** Added Amazon SP-API V2 settlement reconciliation, EU OSS/IOSS VAT, France PPF/CDAR/Flux 10, Malaysia LHDN MyInvois UBL 2.1, Turkey GİB UBL-TR/Tevkifat, and the new `quant-xbrl` pack (IFRS 17 CSM, Solvency II/VaR/CVaR, FX Garman-Kohlhagen/Black-76 Greeks/IV, CLO/ABS waterfall, FREE XBRL/iXBRL ESEF auditor).
-- **Reliability & Performance (`v2.13–v2.14`):** Pre-serialized `tools/list` caches, lazy search indexing, universal schema-guided `snake_case`/`camelCase` auto-normalization, JSON-stringified `arguments` unwrapping, MCP `2024-11-05`/`2025-03-26`/`2025-06-18` Streamable HTTP compliance (`DELETE 204`, SSE negotiation, `structuredContent`), atomic D1 credit deduction with chunked `>1 MiB` idempotent replay storage, concurrent trial deduplication, auto-detecting 6/8/10-digit HS codes, and deep-frozen immutable catalogs.
-- **Official MCP Registry:** All **10** server manifests published with `48x48`/`128x128` PNG icons, frozen tool `annotations`, 100% documented properties (2,049 / 2,049), and linked docs repository metadata.
+- **v2.17.1 — Evening First-Call Ergonomics Polish:** Smoothed parameter aliases and pure/deterministic normalization across 7 high-traffic compilers (`compile_france_ppf_facturation_cdar_ereporting`, `audit_xbrl_ixbrl_esef_calculation_linkbase`, `compile_us_flsa_overtime_941_futa_w2_reconciler`, `compile_zatca_phase2_saudi_einvoice_tlv_qr`, `compile_emvco_merchant_qr_payload`, `audit_hs_hts_cn_taric_schedule_b_codes`, `audit_medical_ndc_loinc_icd10_rx_identifiers`) with zero relaxation of statutory checksums or calendar validation.
+- **v2.17.0 — Zero-PII `error_code` Telemetry, Hardened Webhooks & +6 Free Tools:** Added static allowlisted `error_code` classification and `top_422_reasons` on `/api/v1/telemetry/public`, live Creem HMAC-SHA256 webhook signature enforcement (with authenticated `/v1/checkouts` upstream verification fallback), alias smoothing across 8 compilers, and 6 new zero-login browser calculators (`70 → 76` tools).
+- **v2.16.0 — Ultra-Low-Price Icebreaker Packs:** Launched the `$1.99` / 100-call B2A Micro-Starter pack (featured first in `HTTP 402` `user_action_markdown` and the express checkout banner) and the `$2.99` Human Ledger 7-Day Quick Pass.
+- **v2.15.0 — Dynamic Checkout Sessions & +5 Free Tools:** Added `POST /api/v1/credits/checkout-session` with buyer-email auto-provisioning, express inline `+20` email unlock banner on `/developers.html`, rolling 24h `validation_422_by_tool` telemetry, and 5 interactive browser calculators (Brazil NT 2025.002 IBS/CBS, EU OSS/IOSS VAT, Amazon Settlement V2 → QuickBooks/Xero, UK PAYE/NIC, Germany Lohnsteuer).
+- **Official MCP Registry:** All **10** server manifests published with `48x48`/`128x128` PNG icons, frozen tool `annotations`, 100% documented properties, and linked docs repository metadata.
 
 ## License
 

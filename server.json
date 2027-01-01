@@ -3,7 +3,7 @@
   "name": "com.fairanvil/b2a-compilers",
   "title": "FairAnvil B2A Deterministic Compilers",
   "description": "99 deterministic e-invoicing, payroll, trade, quant/XBRL, banking, ISDA, FHIR & CBOR compilers.",
-  "version": "2.14.0",
+  "version": "2.17.1",
   "websiteUrl": "https://fairanvil.com/developers.html",
   "repository": {
     "url": "https://github.com/XingchenTL/fairanvil-mcp",
