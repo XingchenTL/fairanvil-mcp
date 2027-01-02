@@ -11,14 +11,14 @@
 [![mcptry](https://mcptry.com/badge/com.fairanvil/healthcare-edi-mcp)](https://mcptry.com/servers/com.fairanvil/healthcare-edi-mcp)
 [![mcptry](https://mcptry.com/badge/com.fairanvil/secops-iot-mcp)](https://mcptry.com/servers/com.fairanvil/secops-iot-mcp)
 
-Official public documentation, MCP client configurations, and quickstart examples for **FairAnvil's 99 pre-compiled deterministic B2A compilers** (`v2.17.1`), served over remote **MCP Streamable HTTP** (`2024-11-05` / `2025-03-26` / `2025-06-18`) and **OpenAPI 3.1 REST** — alongside **76 free zero-login browser calculators** under `https://fairanvil.com/tools/`.
+Official public documentation, MCP client configurations, and quickstart examples for **FairAnvil's 99 pre-compiled deterministic B2A compilers** (`v2.18.0`), served over remote **MCP Streamable HTTP** (`2024-11-05` / `2025-03-26` / `2025-06-18`) and **OpenAPI 3.1 REST** — alongside **82 free zero-login browser calculators** under `https://fairanvil.com/tools/`.
 
 > **Note:** This repository hosts public documentation, client schemas, and integration examples only. All deterministic compiler execution runs remotely on Cloudflare edge servers (`https://fairanvil.com`). Zero API key is required to start (**5 free keyless trial calls**).
 
 ## Quick Links
 
 - **Developer & Agent Portal:** https://fairanvil.com/developers.html
-- **76 Free Browser Calculators:** https://fairanvil.com/tools/
+- **82 Free Browser Calculators:** https://fairanvil.com/tools/
 - **Drop-In Agent `SKILL.md`:** https://fairanvil.com/skill.md
 - **OpenAPI 3.1 Spec:** https://fairanvil.com/openapi.json
 - **Official MCP Registry Manifest:** https://fairanvil.com/server.json
@@ -98,14 +98,16 @@ curl -sS -X POST https://fairanvil.com/api/mcp/router \
 
 - **Free Keyless Trial:** 5 free metered calls automatically provisioned on first call (zero signup, zero API key required).
 - **Free Email Bonus:** +20 additional free credits unlocked in-chat via `manage_b2a_agent_credits` (`action: "unlock_20_free_with_email"`).
+- **In-Chat 1-Step Checkout (v2.18.0):** Agents can mint a pre-linked dynamic Creem checkout link directly inside chat via `manage_b2a_agent_credits` (`action: "create_checkout_session"`, `pack: "100"` for `$1.99` / 100 calls, `"500"` for `$10`, or `"3500"` for `$49`).
 - **Free Unlimited Tools:** 15 utility compilers cost **0 credits** (including WCO HS/HTS/TARIC/NCM auditor, XBRL/iXBRL ESEF auditor, OpenAPI diff, CVSS, X.509/JWT, RFC 8949 CBOR/WebAuthn).
-- **Paid Tools:** **1 credit / call** (**0 credits charged** on `HTTP 422` validation errors).
-- **B2A Micro-Starter Pack (NEW):** **`$1.99` USD** for **100 calls** (`$0.0199`/call, never expires) — one-click dynamic checkout via `POST /api/v1/credits/checkout-session` (`pack: "100"`) or the [developer portal](https://fairanvil.com/developers.html#topup).
+- **Paid Tools:** **1 credit / call** (**0 credits charged** on `HTTP 422` validation errors, which now include a runnable `schema_hint.minimal_example`).
+- **B2A Micro-Starter Pack:** **`$1.99` USD** for **100 calls** (`$0.0199`/call, never expires) — one-click dynamic checkout via `manage_b2a_agent_credits` (`action: "create_checkout_session"`), `POST /api/v1/credits/checkout-session` (`pack: "100"`), or the [developer portal](https://fairanvil.com/developers.html#topup).
 - **Prepaid Credit Packs:** **`$10` USD** for 500 calls (`$0.020`/call) or **`$49` USD** for 3,500 calls (`$0.014`/call).
 - **Human Ledger Companion:** 7-day quick pass (`$2.99`), monthly (`$9`), 2027 tax pass (`$19`), and annual (`$69`) plans at https://fairanvil.com/ledger.html.
 
-## v2.15 – v2.17.1 Highlights
+## v2.15 – v2.18.0 Highlights
 
+- **v2.18.0 — In-Chat `$1.99` Checkout, Wave-2 422 Smoothing & +6 Free Browser Tools:** Added `manage_b2a_agent_credits` `action: "create_checkout_session"` (`$1.99` / 100-call Micro-Starter default), proactive low-balance `urgent_agent_instruction` & `can_unlock_20_free_with_email` on metered `200` responses, `?autocheckout=1` instant reload redirect, zero-overhead `schema_hint.minimal_example` on `HTTP 422` responses (0 bytes added to `tools/list`), Wave-2 alias smoothing across 7 high-volume compilers (CVSS, NCPDP D.0, Marketplace CSV, HIPAA 837P, FHIR R4, Amazon V2, COSE/CBOR), and 6 new zero-login browser calculators (`76 → 82` tools: Turkey GİB UBL-TR/Tevkifat, India GST IRN/GSTIN, Spain Veri*Factu SHA-256 Huella, US FLSA Overtime/941, CVSS v3.1/v4.0, XBRL/iXBRL SEC/ESEF Auditor).
 - **v2.17.1 — Evening First-Call Ergonomics Polish:** Smoothed parameter aliases and pure/deterministic normalization across 7 high-traffic compilers (`compile_france_ppf_facturation_cdar_ereporting`, `audit_xbrl_ixbrl_esef_calculation_linkbase`, `compile_us_flsa_overtime_941_futa_w2_reconciler`, `compile_zatca_phase2_saudi_einvoice_tlv_qr`, `compile_emvco_merchant_qr_payload`, `audit_hs_hts_cn_taric_schedule_b_codes`, `audit_medical_ndc_loinc_icd10_rx_identifiers`) with zero relaxation of statutory checksums or calendar validation.
 - **v2.17.0 — Zero-PII `error_code` Telemetry, Hardened Webhooks & +6 Free Tools:** Added static allowlisted `error_code` classification and `top_422_reasons` on `/api/v1/telemetry/public`, live Creem HMAC-SHA256 webhook signature enforcement (with authenticated `/v1/checkouts` upstream verification fallback), alias smoothing across 8 compilers, and 6 new zero-login browser calculators (`70 → 76` tools).
 - **v2.16.0 — Ultra-Low-Price Icebreaker Packs:** Launched the `$1.99` / 100-call B2A Micro-Starter pack (featured first in `HTTP 402` `user_action_markdown` and the express checkout banner) and the `$2.99` Human Ledger 7-Day Quick Pass.
